@@ -19,9 +19,6 @@ const passport = require("passport");
 const LocalStrategy = require("passport-local");
 const User = require("./Models/user.js");
 
-// Connect to the local MongoDB database used by the listings app.
-//const Mongo_URL = 'mongodb://127.0.0.1:27017/wanderLust';
-
 const DB_URL = process.env.ATLASDB_URL;
 
 main().then((res)=>{
@@ -87,8 +84,7 @@ app.use("/", userRouter);
 
 // Home page.
 app.get("/",(req,res)=>{
-    console.log("im groot!");
-    res.send("im groot");
+     res.redirect("/listings");
 });
 
 // Handle requests that do not match any route.
