@@ -1,0 +1,211 @@
+body{
+    font-family: "Plus Jakarta Sans", sans-sarif !important;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+.container{
+     flex: 1;
+}
+
+.navbar{
+    height: 5 rem;
+}
+.fa-compass{
+    color: #fe424d;
+    font-size: 2 rem;
+}
+
+.f-info-links a{
+    text-decoration: none;
+    color: #222222;
+}
+
+.f-info-links a:hover{
+    text-decoration: underline;
+}
+
+.f-info-links, 
+.f-info-socials,
+.f-info-brand{
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.f-info-socials i{
+    font-size: 1.2 rem;
+    margin-right: 1rem;
+}
+
+.f-info{
+    text-align: center;
+    height: 8 rem;
+    background-color: #ebebeb;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: space-evenly;
+}
+
+.card{
+    border: none !important;
+    margin-bottom: 2rem;
+}
+
+.card-img-top{
+    border-radius: 1 rem !important;
+    width: 100% !important;
+    object-fit: cover !important;
+}
+
+.card-body{
+    padding: 0 !important;
+}
+
+.card-text p{
+    font-weight: 400;
+}
+
+.review-card{
+    border: 1px solid #dee2e6;
+    border-radius: 0.5rem;
+    padding: 1rem;
+    height: 100%;
+}
+
+.review-author{
+    font-size: 1.25rem;
+    margin-bottom: 0.4rem;
+}
+
+.review-comment{
+    margin-bottom: 1rem;
+}
+
+.review-card .starability-result{
+    margin: 0.75rem 0;
+}
+
+.review-card form{
+    margin-top: 0.5rem;
+}
+
+.listing-link{
+    text-decoration: none;
+    color: inherit;
+}
+
+#filters {
+    display: flex;
+    gap: 2rem;
+    overflow-x: auto;
+    padding: 1.25rem 0 0.5rem;
+    margin-bottom: 1.5rem;
+    border-bottom: 1px solid #ebebeb;
+    scrollbar-width: none;
+}
+
+#filters::-webkit-scrollbar {
+    display: none;
+}
+
+.filter {
+    flex: 0 0 auto;
+    min-width: 4.5rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.55rem;
+    padding: 0 0 0.7rem;
+    border: 0;
+    border-bottom: 2px solid transparent;
+    background: transparent;
+    color: #717171;
+    font-size: 0.78rem;
+    font-weight: 600;
+    white-space: nowrap;
+    opacity: 0.75;
+    transition: opacity 160ms ease, border-color 160ms ease;
+}
+
+.filter i {
+    font-size: 1.35rem;
+}
+
+.filter:hover,
+.filter.active {
+    color: #222;
+    opacity: 1;
+}
+
+.filter:hover {
+    border-bottom-color: #d0d0d0;
+}
+
+.filter.active {
+    border-bottom-color: #222;
+}
+
+.taxInfo {
+    display: none;
+}
+
+.tax-toggle {
+    width: fit-content;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin: 1rem 0 0 auto;
+    padding: 0.65rem 1rem;
+    border: 1px solid #dedede;
+    border-radius: 1rem;
+    color: #222;
+    font-size: 0.85rem;
+}
+
+.tax-toggle .form-check-input {
+    float: none;
+    margin: 0;
+    width: 2.4rem;
+    height: 1.35rem;
+    cursor: pointer;
+}
+
+.listings-heading {
+    margin: 0 0 1rem;
+    font-size: 1.35rem;
+    font-weight: 600;
+}
+
+.listing-price {
+    font-size: 0.95rem;
+}
+
+.listing-price span {
+    color: #717171;
+}
+
+.card-img-overlay{
+    opacity: 0;
+}
+
+.card-img-overlay:hover{
+    opacity: 0.2;
+    background-color: white;
+}
+
+.show-img{
+    height: 30vh;
+}
+
+.btns{
+    display: flex;
+}
+
+#map { 
+    height: 400px;
+    width: 80vh;
+ }
