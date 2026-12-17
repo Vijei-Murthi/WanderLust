@@ -38,6 +38,15 @@
             </div>
 
             <div class="mb-3">
+                <label for="category" class="form-label">Category</label>
+                <select name="listing[category]" id="category" class="form-select" required>
+                    <% listingCategories.forEach(category => { %>
+                        <option value="<%= category %>" <%= (listing.category || "Trending") === category ? "selected" : "" %>><%= category %></option>
+                    <% }); %>
+                </select>
+            </div>
+
+            <div class="mb-3">
                 <label for="image" class="form-label"><b>Current Image</b></label> <br>
                 <img src="<%= OriginalImageUrl %>" alt="Current Image" class="img-thumbnail mb-2" style="max-width: 200px;">
          </div>
@@ -50,10 +59,9 @@
         accept="image/*"
         class="form-control"
         id="image"
-        required
         >
         <div class="invalid-feedback">
-                      Please enter a valid Link for Image
+                      Please choose a valid image.
                  </div>
          </div>
 

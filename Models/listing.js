@@ -10,6 +10,20 @@ const listingSchema = new mongoose.Schema({
         filename: String
 },
     price: Number,
+    category: {
+        type: String,
+        enum: [
+            "Trending",
+            "Rooms",
+            "Amazing Views",
+            "Iconic Cities",
+            "Amazing Pools",
+            "Beach",
+            "Cabins",
+            "Lakefront",
+            "Mountains",
+        ],
+    },
     location: String,
     country: String,
     reviews: [
