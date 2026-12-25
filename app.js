@@ -4,6 +4,10 @@ if(process.env.NODE_ENV !== "production"){
 
 const express = require("express");
 const app = express();
+if (process.env.NODE_ENV === "production") {
+    // Render terminates HTTPS before forwarding requests to this app.
+    app.set("trust proxy", 1);
+}
 const mongoose = require("mongoose");
 const path = require("path");
 const methodOverride = require("method-override");
@@ -53,6 +57,8 @@ app.use(session({
     saveUninitialized: false,
     cookie: {
         httpOnly: true,
+        secure: process.env.NODE_ENV === "production",
+        sameSite: "lax",
         maxAge: 1000 * 60 * 60 * 24 * 7
     }
 }));
@@ -100,6 +106,7 @@ app.use((err, req, res, next)=>{
 })
 
 // Start the server.
-app.listen(8080, ()=>{
-    console.log("listening on port 8080");
+const PORT = process.env.PORT || 8080;
+app.listen(PORT, "0.0.0.0", ()=>{
+    console.log(`listening on port ${PORT}`);
 })
