@@ -48,8 +48,7 @@ module.exports.showListing = async (req, res) => {
     const { id } = req.params;
     const listing = await Listing.findById(id).populate({ path: "reviews", populate: { path: "author" }, }).populate("owner");
     if(!listing){
-        req.flash("error", "Listing not found");
-        return res.redirect("/listings");
+        throw new ExpressError(404, "Listing not found");
     }
     console.log(listing);
     res.render("./listings/show.ejs", { listing });
@@ -85,8 +84,7 @@ module.exports.editListing = async (req, res) => {
     const { id } = req.params;
     const listing = await Listing.findById(id);
     if(!listing){
-        req.flash("error", "Listing not found");
-        return res.redirect("/listings");
+        throw new ExpressError(404, "Listing not found");
     }
 
     let OriginalImageUrl = listing.image.url;
@@ -135,7 +133,10 @@ module.exports.updateListing = async (req, res) => {
 
 module.exports.deleteListing = async (req, res) => {
     const { id } = req.params;
-    await Listing.findByIdAndDelete(id);
+    const deletedListing = await Listing.findByIdAndDelete(id);
+    if (!deletedListing) {
+        throw new ExpressError(404, "Listing not found");
+    }
     req.flash("success", "Successfully deleted the listing!");
     res.redirect("/listings");
 };

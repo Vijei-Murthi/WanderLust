@@ -22,6 +22,21 @@ module.exports.saveRedirectUrl = function(req, res, next) {
     next();
 }
 
+// Reject malformed URL IDs before any route passes them to Mongoose.
+module.exports.validateListingId = function(req, res, next) {
+    if (!/^[0-9a-fA-F]{24}$/.test(req.params.id)) {
+        return next(new ExpressError(404, "Listing not found"));
+    }
+    next();
+};
+
+module.exports.validateReviewId = function(req, res, next) {
+    if (!/^[0-9a-fA-F]{24}$/.test(req.params.reviewId)) {
+        return next(new ExpressError(404, "Review not found"));
+    }
+    next();
+};
+
 module.exports.isOwner = async function(req, res, next) {
     const { id } = req.params;
     const listing = await Listing.findById(id);
