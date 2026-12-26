@@ -1,5 +1,19 @@
 const Joi = require("joi");
 
+const listingCategories = [
+    "Trending",
+    "Rooms",
+    "Amazing Views",
+    "Iconic Cities",
+    "Amazing Pools",
+    "Beach",
+    "Cabins",
+    "Lakefront",
+    "Mountains",
+];
+
+module.exports.listingCategories = listingCategories;
+
 module.exports.listingSchema = Joi.object({
     listing: Joi.object({
         title: Joi.string().required(),
@@ -7,9 +21,10 @@ module.exports.listingSchema = Joi.object({
         country: Joi.string().required(),
         location: Joi.string().required(),
         price: Joi.number().required().min(0),
+        category: Joi.string().valid(...listingCategories).required(),
         image: Joi.object({
-    url: Joi.string().allow("", null),
-}).required(),
+            url: Joi.string().allow("", null),
+        }),
     }).required(),
 });
 
@@ -18,4 +33,4 @@ module.exports.reviewSchema = Joi.object({
         rating: Joi.number().required().min(1).max(5),
         comment: Joi.string().required(),
     }).required(),
-}); 
+});

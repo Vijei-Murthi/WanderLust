@@ -1,7 +1,7 @@
 <% layout("/layouts/boilerplate") -%>
 <script>
-    const mapKey = "<%= process.env.MAP_KEY %>";
-    const listing = <%- JSON.stringify(listing) %>;
+    const mapKey = <%- JSON.stringify(process.env.MAP_KEY).replace(/</g, "\\u003c") %>;
+    const listing = <%- JSON.stringify({ title: listing.title, coordinates: listing.geometry.coordinates }).replace(/</g, "\\u003c") %>;
 </script>
 <body>
    

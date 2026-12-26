@@ -7,40 +7,43 @@
     </div>
 
     <div id="filters" aria-label="Listing categories">
-        <button class="filter active" type="button" aria-pressed="true">
+        <a class="filter <%= selectedCategory ? '' : 'active' %>" href="/listings<% if (q) { %>?q=<%= encodeURIComponent(q) %><% } %>">
+            <i class="fa-solid fa-house" aria-hidden="true"></i><span>All stays</span>
+        </a>
+        <a class="filter <%= selectedCategory === 'Trending' ? 'active' : '' %>" href="/listings?category=Trending<% if (q) { %>&q=<%= encodeURIComponent(q) %><% } %>">
             <i class="fa-solid fa-fire" aria-hidden="true"></i><span>Trending</span>
-        </button>
-        <button class="filter" type="button" aria-pressed="false">
+        </a>
+        <a class="filter <%= selectedCategory === 'Rooms' ? 'active' : '' %>" href="/listings?category=Rooms<% if (q) { %>&q=<%= encodeURIComponent(q) %><% } %>">
             <i class="fa-solid fa-bed" aria-hidden="true"></i><span>Rooms</span>
-        </button>
-        <button class="filter" type="button" aria-pressed="false">
+        </a>
+        <a class="filter <%= selectedCategory === 'Amazing Views' ? 'active' : '' %>" href="/listings?category=Amazing%20Views<% if (q) { %>&q=<%= encodeURIComponent(q) %><% } %>">
             <i class="fa-regular fa-images" aria-hidden="true"></i><span>Amazing views</span>
-        </button>
-        <button class="filter" type="button" aria-pressed="false">
+        </a>
+        <a class="filter <%= selectedCategory === 'Iconic Cities' ? 'active' : '' %>" href="/listings?category=Iconic%20Cities<% if (q) { %>&q=<%= encodeURIComponent(q) %><% } %>">
             <i class="fa-solid fa-city" aria-hidden="true"></i><span>Iconic cities</span>
-        </button>
-        <button class="filter" type="button" aria-pressed="false">
+        </a>
+        <a class="filter <%= selectedCategory === 'Amazing Pools' ? 'active' : '' %>" href="/listings?category=Amazing%20Pools<% if (q) { %>&q=<%= encodeURIComponent(q) %><% } %>">
             <i class="fa-solid fa-water" aria-hidden="true"></i><span>Amazing pools</span>
-        </button>
-        <button class="filter" type="button" aria-pressed="false">
+        </a>
+        <a class="filter <%= selectedCategory === 'Beach' ? 'active' : '' %>" href="/listings?category=Beach<% if (q) { %>&q=<%= encodeURIComponent(q) %><% } %>">
             <i class="fa-solid fa-umbrella-beach" aria-hidden="true"></i><span>Beach</span>
-        </button>
-        <button class="filter" type="button" aria-pressed="false">
+        </a>
+        <a class="filter <%= selectedCategory === 'Cabins' ? 'active' : '' %>" href="/listings?category=Cabins<% if (q) { %>&q=<%= encodeURIComponent(q) %><% } %>">
             <i class="fa-solid fa-house" aria-hidden="true"></i><span>Cabins</span>
-        </button>
-        <button class="filter" type="button" aria-pressed="false">
-            <i class="fa-solid fa-snowflake" aria-hidden="true"></i><span>OMG!</span>
-        </button>
-        <button class="filter" type="button" aria-pressed="false">
+        </a>
+        <a class="filter <%= selectedCategory === 'Lakefront' ? 'active' : '' %>" href="/listings?category=Lakefront<% if (q) { %>&q=<%= encodeURIComponent(q) %><% } %>">
             <i class="fa-solid fa-house-flood-water" aria-hidden="true"></i><span>Lakefront</span>
-        </button>
-        <button class="filter" type="button" aria-pressed="false">
+        </a>
+        <a class="filter <%= selectedCategory === 'Mountains' ? 'active' : '' %>" href="/listings?category=Mountains<% if (q) { %>&q=<%= encodeURIComponent(q) %><% } %>">
             <i class="fa-solid fa-mountain-sun" aria-hidden="true"></i><span>Mountains</span>
-        </button>
+        </a>
     </div>
 
     <h1 class="listings-heading">Explore stays</h1>
 
+    <% if (allListings.length === 0) { %>
+        <p><% if (q || selectedCategory) { %>No listings matched your search or category.<% } else { %>No listings available yet.<% } %></p>
+    <% } else { %>
     <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 g-4">
         <%    for(list of allListings){  %>
 
@@ -57,6 +60,7 @@
 
      <%  } %>
     </div>
+    <% } %>
 
     <script>
         let taxSwitch = document.getElementById("switchCheckDefault");

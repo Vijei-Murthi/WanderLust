@@ -22,10 +22,29 @@ module.exports.saveRedirectUrl = function(req, res, next) {
     next();
 }
 
+// Reject malformed URL IDs before any route passes them to Mongoose.
+module.exports.validateListingId = function(req, res, next) {
+    if (!/^[0-9a-fA-F]{24}$/.test(req.params.id)) {
+        return next(new ExpressError(404, "Listing not found"));
+    }
+    next();
+};
+
+module.exports.validateReviewId = function(req, res, next) {
+    if (!/^[0-9a-fA-F]{24}$/.test(req.params.reviewId)) {
+        return next(new ExpressError(404, "Review not found"));
+    }
+    next();
+};
+
 module.exports.isOwner = async function(req, res, next) {
     const { id } = req.params;
     const listing = await Listing.findById(id);
-    if (!listing.owner._id.equals(res.locals.currUser._id)) {
+    if (!listing) {
+        throw new ExpressError(404, "Listing not found");
+    }
+
+    if (!listing.owner || !listing.owner.equals(res.locals.currUser._id)) {
         req.flash("error", "You are not the owner of this listing. You cannot edit or delete it.");
         return res.redirect(`/listings/${id}`);
     }
@@ -33,8 +52,12 @@ module.exports.isOwner = async function(req, res, next) {
 };
 
 module.exports.validateListing = (req, res, next) => {
+    if (req.method === "POST" && !req.file) {
+        throw new ExpressError(400, "Please upload an image for the listing.");
+    }
+
     // Multer puts the uploaded file on req.file; Joi validates the listing body.
-    // Add the uploaded URL to that body before validating its required image object.
+    // Add the uploaded URL to that body before validating the remaining fields.
     if (req.file) {
         req.body.listing = req.body.listing || {};
         req.body.listing.image = { url: req.file.path };
@@ -69,7 +92,11 @@ module.exports.validateReview = (req, res, next) => {
 module.exports.isReviewAuthor = async function(req, res, next) {
     const { reviewId } = req.params;
     const review = await Review.findById(reviewId);
-    if (!review.author.equals(res.locals.currUser._id)) {
+    if (!review) {
+        throw new ExpressError(404, "Review not found");
+    }
+
+    if (!review.author || !review.author.equals(res.locals.currUser._id)) {
         req.flash("error", "You are not the author of this review. You cannot edit or delete it.");
         return res.redirect(`/listings/${req.params.id}`);
     }

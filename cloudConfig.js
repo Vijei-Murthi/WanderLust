@@ -11,11 +11,11 @@ const storage = new CloudinaryStorage({
   cloudinary: cloudinary,
   params: {
     folder: 'wanderlust_Dev',
-    allowedFormats: ['jpeg', 'png', 'jpg']
+    allowed_formats: ['jpeg', 'png', 'jpg', 'avif']
   },
 });
 
 module.exports = {
   cloudinary,
   storage
-};  
+};
